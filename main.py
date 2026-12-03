@@ -24,13 +24,14 @@ TEXT = "\U0001F480"
 MIN_CHARS = 1
 MAX_CHARS = 280
 
-# Unicode blocks that hold emoji presentation characters.
+# Unicode blocks that hold emoji presentation characters. Variation
+# selectors (U+FE00–U+FE0F) and regional indicators (U+1F1E6–U+1F1FF) are
+# deliberately NOT listed here: _is_single_emoji rejects them outright
+# before the range test, so listing them would only suggest they can pass.
 _EMOJI_RANGES = (
     (0x1F000, 0x1FAFF),  # emoticons, symbols, pictographs, transport, etc.
     (0x2600, 0x27BF),    # miscellaneous symbols and dingbats
     (0x2B00, 0x2BFF),    # miscellaneous symbols and arrows
-    (0xFE00, 0xFE0F),    # variation selectors (never alone)
-    (0x1F1E6, 0x1F1FF),  # regional indicators (never alone)
 )
 
 
